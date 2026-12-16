@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Jeerasak jaroenpol – Resume</title>
+    <meta name="claude:search"
+        content="A one-page personal resume website with an intro, experience, skills, education and a feedback form. Visitors can send a short message and see a confirmation. Looks like a clean personal portfolio or CV page.">
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            --bg: #e6e1ee;
+            --surface: #f1eef6;
+            --text: #2f2b3a;
+            --muted: #625a70;
+            --accent: #7a5c9e;
+            --accent-text: #ffffff;
+            --line: #cbc3d8;
+            --ok-bg: #d3e6da;
+            --ok-text: #24523a;
+            --err: #a8322b;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: dark;
+                --bg: #1e1b26;
+                --surface: #292535;
+                --text: #ece8f2;
+                --muted: #a9a0b8;
+                --accent: #b9a0dc;
+                --accent-text: #1e1b26;
+                --line: #3d374a;
+                --ok-bg: #26402f;
+                --ok-text: #b5e3c4;
+                --err: #ff9a92;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #1e1b26;
+            --surface: #292535;
+            --text: #ece8f2;
+            --muted: #a9a0b8;
+            --accent: #b9a0dc;
+            --accent-text: #1e1b26;
+            --line: #3d374a;
+            --ok-bg: #26402f;
+            --ok-text: #b5e3c4;
+            --err: #ff9a92;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-behavior: smooth
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65
+        }
+
+        h1,
+        h2,
+        h3,
+        label,
+        button,
+        nav,
+        .meta {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+        }
+
+        a {
+            color: var(--accent)
+        }
+
+        .intro {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        header.top {
+            padding: 56px 0 32px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin: 0 0 4px;
+            letter-spacing: -.02em;
+            line-height: 1.1
+        }
+
+        .role {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 0 0 16px;
+            font-family: system-ui, sans-serif;
+            font-weight: 600
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: .95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            margin-top: 22px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            border-color: var(--accent)
+        }
+
+        section {
+            padding: 36px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin: 0 0 18px
+        }
+
+        .job {
+            margin-bottom: 24px
+        }
+
+        .job h3 {
+            margin: 0;
+            font-size: 1.05rem
+        }
+
+        .job .when {
+            color: var(--muted);
+            font-size: .9rem;
+            font-family: system-ui, sans-serif;
+            margin: 2px 0 8px
+        }
+
+        .job ul {
+            margin: 0;
+            padding-left: 20px
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+            list-style: none
+        }
+
+        .skills li {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-family: system-ui, sans-serif;
+            font-size: .9rem
+        }
+
+        form {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px;
+            display: grid;
+            gap: 16px
+        }
+
+        .field {
+            display: grid;
+            gap: 6px
+        }
+
+        label {
+            font-weight: 600;
+            font-size: .92rem
+        }
+
+        input,
+        textarea {
+            font: inherit;
+            font-family: system-ui, sans-serif;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            width: 100%
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        input:focus-visible,
+        textarea:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
+        }
+
+        .error {
+            color: var(--err);
+            font-size: .85rem;
+            font-family: system-ui, sans-serif;
+            min-height: 1.1em
+        }
+
+        button {
+            justify-self: start;
+            background: var(--accent);
+            color: var(--accent-text);
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait
+        }
+
+        .success {
+            background: var(--ok-bg);
+            color: var(--ok-text);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: system-ui, sans-serif
+        }
+
+        .success strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 4px
+        }
+
+        .success button {
+            margin-top: 12px;
+            background: transparent;
+            color: inherit;
+            border: 1px solid currentColor
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        footer {
+            padding: 28px 0;
+            color: var(--muted);
+            font-size: .9rem;
+            font-family: system-ui, sans-serif
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <div class="intro">
+                <img src="me.jpg" alt="Jeerasak Jaroenpol" class="avatar">
+                <div>
+                    <h1>Jeerasak Jaroenpol</h1>
+                    <p class="role">Junior Web Developer</p>
+                </div>
+            </div>
+            <div class="meta">
+                <span>Pathumthani, Thailand</span>
+                <a href="mailto:jeerasak.jalernpol@gmail.com">jeerasak.jaroenpol@gmail.com</a>
+                <span>+66 093 561 8490 6789</span>
+            </div>
+            <nav aria-label="Sections">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#feedback">Contract</a>
+            </nav>
+        </header>
+
+        <section id="about">
+            <h2>About</h2>
+            <p>I need to learning web development.</p>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="job">
+                <h3>Website design in a webapp subject</h3>
+                <p class="when">2026</p>
+                <ul>
+                    <li>Built a e-book shopping website</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul class="skills">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Responsive design</li>
+                <li>Git</li>
+                <li>Accessibility</li>
+            </ul>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="job">
+                <h3>Thanyarat School</h3>
+                <p class="when">2018 – 2024</p>
+            </div>
+            <div class="job">
+                <h3>Rajamangala University of Technology Thanyaburi</h3>
+                <p class="when">Present</p>
+            </div>
+        </section>
+
+        <section id="feedback" style="border-bottom:0">
+            <h2>Send contract</h2>
+            <form id="feedbackForm" novalidate>
+                <div class="field">
+                    <label for="name">Your name</label>
+                    <input id="name" name="name" type="text" autocomplete="name">
+                    <div class="error" id="nameError" aria-live="polite"></div>
+                </div>
+                <div class="field">
+                    <label for="email">Your email</label>
+                    <input id="email" name="email" type="email" autocomplete="email">
+                    <div class="error" id="emailError" aria-live="polite"></div>
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message"></textarea>
+                    <div class="error" id="messageError" aria-live="polite"></div>
+                </div>
+                <button type="submit" id="sendBtn">Send contract</button>
+            </form>
+            <div class="success" id="success" role="status" hidden>
+                <strong>Sent successfully!</strong>
+                Thanks for your contract, <span id="thanksName"></span>.
+                <div><button type="button" id="againBtn">Send another</button></div>
+            </div>
+        </section>
+
+        <footer>© 2026 Jeerasak Jaroenpol</footer>
+    </div>
+
+    <script>
+        (function () {
+            var form = document.getElementById('feedbackForm');
+            var success = document.getElementById('success');
+            var sendBtn = document.getElementById('sendBtn');
+            var fields = ['name', 'email', 'message'];
+
+            function setError(id, msg) {
+                document.getElementById(id + 'Error').textContent = msg;
+            }
+
+            function validate() {
+                var ok = true;
+                var name = form.name.value.trim();
+                var email = form.email.value.trim();
+                var message = form.message.value.trim();
+                fields.forEach(function (f) { setError(f, ''); });
+
+                if (!name) { setError('name', 'Enter your name.'); ok = false; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    setError('email', 'Enter a valid email address.'); ok = false;
+                }
+                if (message.length < 5) { setError('message', 'Write at least 5 characters.'); ok = false; }
+                return ok;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!validate()) return;
+
+                
+                sendBtn.disabled = true;
+                sendBtn.textContent = 'Sending…';
+                setTimeout(function () {
+                    document.getElementById('thanksName').textContent = form.name.value.trim();
+                    form.hidden = true;
+                    success.hidden = false;
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = 'Send feedback';
+                    form.reset();
+                }, 800);
+            });
+
+            document.getElementById('againBtn').addEventListener('click', function () {
+                success.hidden = true;
+                form.hidden = false;
+                form.name.focus();
+            });
+        })();
+    </script>
+</body>
+
+</html>
